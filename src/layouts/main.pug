@@ -1,0 +1,27 @@
+include ../data/content.pug
+include ../mixins/ui.pug
+
+doctype html
+html(lang='en')
+  head
+    block meta
+      meta(charset='UTF-8')
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+      meta(name='theme-color', content='#ffffff')
+    block title
+      title Nothing(R)
+    block append meta
+      meta(
+        name='description',
+        content='Nothing is a London-based tech company crafting intuitive, seamlessly connected devices.'
+      )
+      meta(property='og:title', content='Nothing(R)')
+      meta(property='og:type', content='website')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://googleapis.com', rel='stylesheet')
+    block styles
+      link(rel='stylesheet', href='/src/styles/main.scss')
+  body
+    block content
+    block scripts
