@@ -1,0 +1,42 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+
+.c-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding-inline: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: $color-button;
+  color: $color-white;
+  font-family: $font-heading;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+
+  &:hover {
+    background: $color-button-hover;
+  }
+
+  &:active {
+    background: $color-button-active;
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-button;
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-button {
+    transition: none;
+  }
+}
