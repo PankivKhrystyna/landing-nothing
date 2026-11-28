@@ -1,0 +1,20 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-section-title {
+  color: $color-text;
+  font-family: $font-heading;
+  font-size: $font-size-heading-mobile;
+  line-height: 32px;
+  font-weight: 700;
+
+  @include mq(tablet) {
+    font-size: $font-size-heading-tablet;
+    line-height: 34px;
+  }
+
+  @include mq(desktop) {
+    font-size: $font-size-heading-desktop;
+  }
+}
