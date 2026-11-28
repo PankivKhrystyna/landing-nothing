@@ -1,0 +1,13 @@
+@use '../2-tools/mixins' as *;
+
+.c-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+
+  @include mq(tablet) {
+    width: 32px;
+    height: 32px;
+  }
+}
