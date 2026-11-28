@@ -1,4 +1,32 @@
+@use 'sass:map';
+@use '../1-settings/breakpoints' as *;
+@use '../2-tools/mixins' as *;
+
 .o-grid {
+  --grid-cols: #{map.get($grid-columns, mobile)};
+
   display: grid;
-  gap: 24px;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: $grid-gutter;
+
+  @include mq(tablet) {
+    --grid-cols: #{map.get($grid-columns, tablet)};
+  }
+
+  @include mq(desktop) {
+    --grid-cols: #{map.get($grid-columns, desktop)};
+  }
+
+  // Режим налагодження: додай клас o-grid--debug
+  &--debug {
+    --grid-col: calc((100% - (var(--grid-cols) - 1) * #{$grid-gutter}) / var(--grid-cols));
+
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 0 0 / 0.1) 0,
+      rgb(255 0 0 / 0.1) var(--grid-col),
+      transparent var(--grid-col),
+      transparent calc(var(--grid-col) + #{$grid-gutter})
+    );
+  }
 }
