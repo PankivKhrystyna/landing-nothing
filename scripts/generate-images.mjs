@@ -1,70 +1,36 @@
 import sharp from 'sharp';
-import fs from 'fs/promises';
-import path from 'path';
+import { readdir, mkdir } from 'node:fs/promises';
+import path from 'node:path';
 
-const inputDir = 'src/assets/images/originals';
-const outputDir = 'src/assets/images/optimized';
+const root = 'src/assets/images';
+const origins = path.join(root, 'originals');
+const out = path.join(root, 'optimized');
 
-const widths = new Array(640, 1280, 1920, 2880);
-const rasterExts = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const isImage = (f) => /\.(jpe?g|png|webp)$/i.test(f);
 
-async function processDirectory(currentInputDir, currentOutputDir) {
-    await fs.mkdir(currentOutputDir, { recursive: true });
-    const entries = await fs.readdir(currentInputDir, { withFileTypes: true });
-
-    for (const entry of entries) {
-        const inputPath = path.join(currentInputDir, entry.name);
-        const outputPath = path.join(currentOutputDir, entry.name);
-
-        if (entry.isDirectory()) {
-            await processDirectory(inputPath, outputPath);
-            continue;
+async function convert(inFile, outDir, name, widths, formats) {
+    await mkdir(outDir, { recursive: true });
+    for (const width of widths) {
+        for (const format of formats) {
+            const img = sharp(inFile).resize({ width, withoutEnlargement: true });
+            const target = path.join(outDir, `${name}-${width}.${format}`);
+            if (format === 'avif') await img.avif({ quality: 50 }).toFile(target);
+            else if (format === 'webp') await img.webp({ quality: 78 }).toFile(target);
+            else if (format === 'png') await img.png({ compressionLevel: 9 }).toFile(target);
+            else await img.jpeg({ quality: 78, mozjpeg: true }).toFile(target);
         }
-
-        const parsed = path.parse(entry.name);
-        const ext = parsed.ext.toLowerCase();
-
-        if (ext === '.svg') {
-            await fs.copyFile(inputPath, outputPath);
-            console.log(`Скопійовано SVG: ${entry.name}`);
-            continue;
-        }
-
-        if (!rasterExts.has(ext)) continue;
-
-        const baseImage = sharp(inputPath);
-        const metadata = await baseImage.metadata();
-
-        for (const width of widths) {
-            if (metadata.width && metadata.width < width && width !== widths.at(0)) {
-                continue;
-            }
-
-            const outputName = `${parsed.name}-${width}`;
-            const resized = baseImage.clone().resize({ width, withoutEnlargement: true });
-
-            const tasks = [
-                resized.clone().avif({ quality: 55 }).toFile(path.join(currentOutputDir, `${outputName}.avif`)),
-                resized.clone().webp({ quality: 80 }).toFile(path.join(currentOutputDir, `${outputName}.webp`))
-            ];
-
-            if (ext === '.png') {
-                tasks.push(
-                    resized.clone().png({ quality: 85, compressionLevel: 8 }).toFile(path.join(currentOutputDir, `${outputName}.png`))
-                );
-            } else {
-                tasks.push(
-                    resized.clone().jpeg({ quality: 85 }).toFile(path.join(currentOutputDir, `${outputName}.jpg`))
-                );
-            }
-
-            await Promise.all(tasks);
-        }
-
-        console.log(`Оптимізовано: ${entry.name}`);
     }
 }
 
-processDirectory(inputDir, outputDir)
-    .then(() => console.log('Готово! Усі зображення оброблено.'))
-    .catch(console.error);
+await convert(path.join(origins, 'Hero.png'), out, 'Hero', [640, 1280, 1920, 2880], ['avif', 'webp', 'png']);
+await convert(path.join(origins, 'div.png'), out, 'div', [640, 1280], ['avif', 'webp', 'png']);
+
+for (const folder of ['photos', 'products']) {
+    const dir = path.join(origins, folder);
+    for (const file of (await readdir(dir)).filter(isImage)) {
+        const { name } = path.parse(file);
+        await convert(path.join(dir, file), path.join(out, folder), name, [640, 1280], ['avif', 'webp', 'jpg']);
+    }
+}
+
+console.log('done');
