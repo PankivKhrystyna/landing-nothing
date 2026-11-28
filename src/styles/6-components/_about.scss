@@ -1,0 +1,54 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-about {
+  padding-block: 48px;
+  color: $color-text;
+  font-family: $font-heading;
+
+  @include mq(tablet) {
+    padding-block: 54px;
+  }
+
+  &__inner {
+    row-gap: 24px;
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+
+    @include mq(tablet) {
+      grid-column: 1 / span 2;
+    }
+
+    @include mq(desktop) {
+      grid-column: 1 / span 5;
+    }
+  }
+
+  &__content {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    @include mq(tablet) {
+      grid-column: 3 / span 4;
+      padding-left: 106px;
+    }
+
+    @include mq(desktop) {
+      grid-column: 7 / span 6;
+      padding-left: 0;
+      gap: 30px;
+    }
+  }
+
+  &__text {
+    font-size: $font-size-body;
+    font-family: $font-paragraph;
+    line-height: 140%;
+    font-weight: 400;
+  }
+}
