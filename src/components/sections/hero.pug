@@ -1,3 +1,25 @@
-section#home.hero
-  .container
-    h1 Bring joy back to the everyday
+section#home.c-hero
+  picture.c-hero__picture
+    source(
+      type='image/avif',
+      srcset='/src/assets/images/optimized/Hero-640.avif 640w, /src/assets/images/optimized/Hero-1280.avif 1280w, /src/assets/images/optimized/Hero-1920.avif 1920w, /src/assets/images/optimized/Hero-2880.avif 2880w',
+      sizes='100vw'
+    )
+    source(
+      type='image/webp',
+      srcset='/src/assets/images/optimized/Hero-640.webp 640w, /src/assets/images/optimized/Hero-1280.webp 1280w, /src/assets/images/optimized/Hero-1920.webp 1920w, /src/assets/images/optimized/Hero-2880.webp 2880w',
+      sizes='100vw'
+    )
+    img.c-hero__image(
+      src='/src/assets/images/optimized/Hero-1280.png',
+      srcset='/src/assets/images/optimized/Hero-640.png 640w, /src/assets/images/optimized/Hero-1280.png 1280w, /src/assets/images/optimized/Hero-1920.png 1920w, /src/assets/images/optimized/Hero-2880.png 2880w',
+      sizes='100vw',
+      alt='Person holding a Nothing phone',
+      width='1240',
+      height='720',
+      decoding='async',
+      fetchpriority='high'
+    )
+
+  .o-container.c-hero__content
+    h1.c-hero__title Bring joy back to the everyday

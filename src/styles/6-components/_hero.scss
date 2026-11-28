@@ -1,0 +1,62 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-hero {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: $color-surface;
+
+  &__picture {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    height: 100%;
+    padding-block: 84px 38px;
+
+    @include mq(tablet) {
+      padding-block: 62px;
+    }
+
+    @include mq(desktop) {
+      padding-block: 90px;
+    }
+  }
+
+  &__title {
+    max-width: 280px;
+    color: $color-text;
+    font-family: $font-heading;
+    font-size: $font-size-hero-mobile;
+    line-height: 1.05;
+    font-weight: 700;
+
+    @include mq(tablet) {
+      max-width: 392px;
+      font-size: $font-size-hero-tablet;
+    }
+
+    @include mq(desktop) {
+      max-width: 500px;
+      font-size: $font-size-hero-desktop;
+    }
+  }
+}
