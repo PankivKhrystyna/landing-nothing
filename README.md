@@ -4,7 +4,7 @@
 
 ## 🌐 Live Demo
 
-[Переглянути сайт на GitHub Pages](<>)
+[Переглянути сайт на GitHub Pages](https://pankivkhrystyna.github.io/landing-nothing/)
 
 ## 📖 Про проєкт
 
