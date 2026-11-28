@@ -1,0 +1,67 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-category-card {
+  min-width: 0;
+  color: $color-text;
+
+  &__link {
+    display: block;
+  }
+
+  &__picture {
+    display: block;
+    overflow: hidden;
+    height: 130px;
+    background: $color-surface;
+
+    @include mq(tablet) {
+      height: 184px;
+    }
+
+    @include mq(desktop) {
+      height: 324px;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &__link:hover &__img,
+  &__link:focus-visible &__img {
+    transform: scale(1.04);
+  }
+
+  &__name {
+    margin-top: 18px;
+    font-family: $font-heading;
+    font-size: $font-size-category-card-name;
+    line-height: 1.2;
+    font-weight: 700;
+
+    @include mq(tablet) {
+      font-size: $font-size-category-card-name-large;
+    }
+
+    @include mq(desktop) {
+      font-size: $font-size-category-card-name-large;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-category-card__img {
+    transition: none;
+  }
+
+  .c-category-card__link:hover .c-category-card__img,
+  .c-category-card__link:focus-visible .c-category-card__img {
+    transform: none;
+  }
+}
