@@ -7,4 +7,7 @@ const isPreview = process.argv.includes('preview');
 export default defineConfig(({ command }) => ({
   base: command === 'serve' && !isPreview ? '/' : '/landing-nothing/',
   plugins: [vituum(), pug()],
+  build: {
+    assetsInlineLimit: 0,
+  },
 }));
