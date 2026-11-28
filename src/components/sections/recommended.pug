@@ -1,0 +1,31 @@
+section#products.c-recommended
+  .o-container
+    h2.c-section-title.c-recommended__title Recommended
+
+    .o-grid.c-recommended__grid
+      each product in products
+        article.c-product-card.c-recommended__item
+          a.c-product-card__image(href='#contact', aria-label='Discover ' + product.name)
+            picture.c-product-card__picture
+              source(
+                type='image/avif',
+                srcset='/src/assets/images/optimized/products/' + product.image + '-640.avif'
+              )
+              source(
+                type='image/webp',
+                srcset='/src/assets/images/optimized/products/' + product.image + '-640.jpg 640w, /src/assets/images/optimized/products/' + product.image + '-1280.jpg 1280w'
+              )
+              img.c-product-card__img(
+                src='/src/assets/images/optimized/products/' + product.image + '-640.jpg',
+                srcset='/src/assets/images/optimized/products/' + product.image + '-640.jpg 640w, /src/assets/images/optimized/products/' + product.image + '-1280.jpg 1280w, /src/assets/images/optimized/products/' + product.image + '-1920.jpg 1920w',
+                sizes='(max-width: 600px) 33vw, 30vw',
+                alt=product.name,
+                width='600',
+                height='600',
+                loading='lazy'
+              )
+
+          .c-product-card__info
+            h3.c-product-card__name= product.name
+            p.c-product-card__description= product.description
+            p.c-product-card__price= product.price

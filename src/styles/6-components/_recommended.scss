@@ -1,0 +1,56 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-recommended {
+  padding-top: 64px;
+  padding-bottom: 96px;
+  color: $color-text;
+  font-family: $font-paragraph;
+
+  @include mq(tablet) {
+    padding-block: 124px;
+  }
+
+  @include mq(desktop) {
+    padding-block: 128px;
+    padding-bottom: 110px;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+
+    @include mq(tablet) {
+      margin-bottom: 58px;
+    }
+
+    @include mq(desktop) {
+      margin-bottom: 60px;
+    }
+  }
+
+  &__grid {
+    row-gap: 40px;
+
+    @include mq(tablet) {
+      row-gap: 54px;
+    }
+
+    @include mq(desktop) {
+      row-gap: 24px;
+    }
+  }
+
+  // розміщення картки по колонках сітки (мікс з .c-product-card)
+  &__item {
+    grid-column: span 2;
+
+    @include mq(tablet) {
+      grid-column: span 6;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+}
