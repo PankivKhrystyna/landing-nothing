@@ -1,0 +1,118 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-contact {
+  padding-block: 56px 60px;
+  color: $color-text;
+  font-family: $font-heading;
+  width: 100%;
+
+  @include mq(tablet) {
+    padding-block: 42px 100px;
+  }
+
+  @include mq(desktop) {
+    padding-block: 64px 120px;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+
+    @include mq(tablet) {
+      margin-bottom: 56px;
+      margin-top: 28px;
+    }
+
+    @include mq(desktop) {
+      margin-bottom: 60px;
+      margin-top: 24px;
+    }
+  }
+
+  &__inner {
+    row-gap: 48px;
+
+    @include mq(tablet) {
+      row-gap: 80px;
+    }
+  }
+
+  &__form {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include mq(desktop) {
+      grid-column: 1 / span 5;
+    }
+  }
+
+  &__field {
+    display: block;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  &__details {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include mq(tablet) {
+      grid-column: span 3;
+      gap: 24px;
+    }
+
+    @include mq(desktop) {
+      grid-column: 7 / span 4;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__term {
+    color: $color-muted;
+    font-size: $font-size-label;
+    font-family: $font-heading;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  &__value {
+    font-size: $font-size-body;
+    font-family: $font-paragraph;
+    line-height: 1.4;
+    font-weight: 500;
+
+    @include mq(tablet) {
+      font-size: 16px;
+    }
+  }
+
+  &__value--link {
+    align-self: flex-start;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.65;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-contact__value--link {
+    transition: none;
+  }
+}

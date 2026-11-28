@@ -1,0 +1,49 @@
+section#contact.c-contact
+  .o-container
+    h2.c-section-title.c-contact__title Contact us
+
+    .o-grid.c-contact__inner
+      form.c-contact__form(action='mailto:hello@nothing.com', method='post', enctype='text/plain')
+        label.c-contact__field
+          span.u-visually-hidden Name
+          input.c-input(
+            type='text',
+            name='name',
+            placeholder='Name',
+            autocomplete='name',
+            required
+          )
+
+        label.c-contact__field
+          span.u-visually-hidden Email
+          input.c-input(
+            type='email',
+            name='email',
+            placeholder='Email',
+            autocomplete='email',
+            required
+          )
+
+        label.c-contact__field
+          span.u-visually-hidden Message
+          textarea.c-input.c-input--area(name='message', placeholder='Message', rows='5', required)
+
+        button.c-button.c-contact__submit(type='submit') Send
+
+      .c-contact__details
+        .c-contact__item
+          h3.c-contact__term Phone
+          a.c-contact__value.c-contact__value--link(href='tel:+12345555555') +1 234 5555-55-55
+
+        .c-contact__item
+          h3.c-contact__term Email
+          a.c-contact__value.c-contact__value--link(href='mailto:hello@nothing.com') hello@nothing.com
+
+        .c-contact__item
+          h3.c-contact__term Address
+          p.c-contact__value
+            | 400 first ave.
+            br
+            | suite 700
+            br
+            | Minneapolis, MN 55401
