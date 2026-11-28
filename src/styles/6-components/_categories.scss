@@ -1,0 +1,80 @@
+@use '../1-settings/breakpoints' as *;
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+.c-categories {
+  padding-block: 0 96px;
+  color: $color-text;
+  font-family: $font-heading;
+
+  @include mq(tablet) {
+    padding-block: 0 120px;
+  }
+
+  &__title {
+    max-width: 480px;
+    margin-bottom: 48px;
+
+    @include mq(tablet) {
+      margin-bottom: 56px;
+      max-width: 510px;
+      line-height: 40px;
+    }
+
+    @include mq(desktop) {
+      line-height: 46px;
+    }
+  }
+
+  &__grid {
+    gap: 42px 20px;
+
+    @include mq(tablet) {
+      gap: 58px $grid-gutter;
+    }
+  }
+
+  // мобільний: 1 + 1 колонка; планшет 4+2; десктоп 8+4 / 4+8
+  &__item {
+    grid-column: span 1;
+  }
+
+  &__item--wide {
+    @include mq(tablet) {
+      grid-column: span 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 8;
+    }
+  }
+
+  &__item--narrow {
+    @include mq(tablet) {
+      grid-column: span 2;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    margin-top: 40px;
+    font-size: $font-size-button;
+
+    @include mq(tablet) {
+      width: 100%;
+      margin-top: 60px;
+      font-size: 16px;
+    }
+
+    @include mq(desktop) {
+      width: 324px;
+    }
+  }
+}

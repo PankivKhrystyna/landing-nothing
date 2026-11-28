@@ -1,0 +1,30 @@
+section#categories.c-categories
+  .o-container
+    h2.c-section-title.c-categories__title
+      | Browse Nothing products by category
+
+    .o-grid.c-categories__grid
+      each category in categories
+        article.c-category-card.c-categories__item(class='c-categories__item--' + category.size)
+          a.c-category-card__link(href='#products')
+            picture.c-category-card__picture
+              source(
+                type='image/avif',
+                srcset='/src/assets/images/optimized/photos/' + category.image + '-640.avif'
+              )
+              source(
+                type='image/webp',
+                srcset='/src/assets/images/optimized/photos/' + category.image + '-640.webp'
+              )
+              img.c-category-card__img(
+                src='/src/assets/images/optimized/photos/' + category.image + '-640.jpg',
+                srcset='/src/assets/images/optimized/photos/' + category.image + '-640.jpg 640w, /src/assets/images/optimized/photos/' + category.image + '-1280.jpg 1280w',
+                sizes='(max-width: 600px) 60vw, 40vw',
+                alt=category.name ? '' : category.alt,
+                loading='lazy'
+              )
+
+            if category.name
+              h3.c-category-card__name= category.name
+
+    a.c-button.c-categories__button(href='#products') View all
