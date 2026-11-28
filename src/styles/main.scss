@@ -1,25 +1,37 @@
 // 1. Settings
-@use '1-settings/breakpoints' as *;
-@use '1-settings/colors' as *;
-@use '1-settings/typography' as *;
+@use './1-settings/breakpoints';
+@use './1-settings/colors';
+@use './1-settings/typography';
 
 // 2. Tools
-@use '2-tools/mixins' as *;
-@use '2-tools/functions' as *;
+@use './2-tools/mixins';
 
 // 3. Generic
-@use '3-generic/reset';
+@use './3-generic/reset';
 
 // 4. Elements
-@use '4-elements/base';
+@use './4-elements/base';
 
 // 5. Objects
-@use '5-objects/container';
-@use '5-objects/grid';
+@use './5-objects/container';
+@use './5-objects/grid';
+@use './5-objects/float';
 
-// 6. Components
-@use '6-components/header';
-@use '6-components/footer';
+// 6. Components (спочатку базові, потім ті, що їх «міксують»)
+@use './6-components/icon';
+@use './6-components/button';
+@use './6-components/input';
+@use './6-components/section-title';
+@use './6-components/product-card';
+@use './6-components/category-card';
+@use './6-components/header';
+@use './6-components/menu';
+@use './6-components/hero';
+@use './6-components/recommended';
+@use './6-components/categories';
+@use './6-components/brand-banner';
+@use './6-components/about';
+@use './6-components/contact';
 
 // 7. Utilities
-@use '7-utilities/helpers';
+@use './7-utilities/utilities';

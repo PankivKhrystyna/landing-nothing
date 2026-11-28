@@ -1,7 +1,10 @@
 extends ../layouts/main.pug
 
 block content
+  include ../data/content.pug
+
   include ../components/header.pug
+
   main
     include ../components/sections/hero.pug
     include ../components/sections/recommended.pug
@@ -9,4 +12,3 @@ block content
     include ../components/sections/banner.pug
     include ../components/sections/aboutUs.pug
     include ../components/sections/contactUs.pug
-  include ../components/footer.pug
