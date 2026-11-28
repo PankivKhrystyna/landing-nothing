@@ -4,21 +4,25 @@ section#products.c-recommended
 
     .o-grid.c-recommended__grid
       each product in products
+        - const base = '/src/assets/images/optimized/products/' + product.image;
+        - const sizes = '(min-width: 1260px) 400px, (min-width: 744px) 600px, 100vw';
         article.c-product-card.c-recommended__item
           a.c-product-card__image(href='#contact', aria-label='Discover ' + product.name)
             picture.c-product-card__picture
               source(
                 type='image/avif',
-                srcset='/src/assets/images/optimized/products/' + product.image + '-640.avif'
+                srcset=base + '-640.avif 640w, ' + base + '-1280.avif 1280w',
+                sizes=sizes
               )
               source(
                 type='image/webp',
-                srcset='/src/assets/images/optimized/products/' + product.image + '-640.jpg 640w, /src/assets/images/optimized/products/' + product.image + '-1280.jpg 1280w'
+                srcset=base + '-640.webp 640w, ' + base + '-1280.webp 1280w',
+                sizes=sizes
               )
               img.c-product-card__img(
-                src='/src/assets/images/optimized/products/' + product.image + '-640.jpg',
-                srcset='/src/assets/images/optimized/products/' + product.image + '-640.jpg 640w, /src/assets/images/optimized/products/' + product.image + '-1280.jpg 1280w, /src/assets/images/optimized/products/' + product.image + '-1920.jpg 1920w',
-                sizes='(max-width: 600px) 33vw, 30vw',
+                src=base + '-640.jpg',
+                srcset=base + '-640.jpg 640w, ' + base + '-1280.jpg 1280w',
+                sizes=sizes,
                 alt=product.name,
                 width='600',
                 height='600',
