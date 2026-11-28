@@ -1,0 +1,46 @@
+header.c-site-header.o-float-top
+  .o-container.c-site-header__inner
+    a.c-site-header__logo(href='#home', aria-label='Nothing home')
+      img.c-site-header__logo-image(
+        src='/src/assets/images/Logo.svg',
+        alt='',
+        width='172',
+        height='24'
+      )
+
+    .c-site-header__actions
+      a.c-site-header__phone(href='tel:+12345555555', aria-label='Call us: +1 234 555-55-55')
+        span.c-site-header__phone-number +1 234 555-55-55
+        svg.c-icon(aria-hidden='true', focusable='false')
+          use(href='#icon-phone')
+
+      a.c-site-header__burger(href='#site-menu', aria-label='Open menu', aria-controls='site-menu')
+        svg.c-icon.c-site-header__icon-default(aria-hidden='true', focusable='false')
+          use(href='#icon-burger')
+        svg.c-icon.c-site-header__icon-hover(aria-hidden='true', focusable='false')
+          use(href='#icon-burger-hover')
+
+nav#site-menu.c-menu(aria-label='Main navigation')
+  .o-container.c-menu__inner
+    .c-menu__top
+      a.c-menu__logo(href='#home', aria-label='Nothing home')
+        img.c-menu__logo-image(src='/src/assets/images/Logo.svg', alt='', width='172', height='24')
+
+      a.c-menu__close(href='#home', aria-label='Close menu')
+        svg.c-icon(aria-hidden='true', focusable='false')
+          use(href='#icon-close')
+
+    .c-menu__content
+      ul.c-menu__list
+        li
+          a.c-menu__link(href='#products') Products
+        li
+          a.c-menu__link(href='#categories') Store
+        li
+          a.c-menu__link(href='#login') Login
+        li
+          a.c-menu__link(href='#cart') Cart(0)
+
+      .c-menu__contact
+        a.c-menu__phone(href='tel:+12345555555') +1 234 555-55-55
+        a.c-menu__cta(href='tel:+12345555555') Call to order

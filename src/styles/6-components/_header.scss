@@ -1,0 +1,133 @@
+@use '../1-settings/colors' as *;
+@use '../1-settings/typography' as *;
+@use '../2-tools/mixins' as *;
+
+@mixin phone-number-visible {
+  max-width: 200px;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.c-site-header {
+  height: 72px;
+  color: $color-text;
+  font-family: $font-heading;
+
+  @include mq(tablet) {
+    height: 96px;
+  }
+
+  @include mq(desktop) {
+    height: 96px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+  }
+
+  &__logo-image {
+    width: 125px;
+    height: auto;
+
+    @include mq(tablet) {
+      width: 172px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include mq(tablet) {
+      gap: 32px;
+    }
+
+    @include mq(desktop) {
+      gap: 32px;
+    }
+  }
+
+  &__phone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  &__phone-number {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition:
+      opacity 0.3s ease,
+      max-width 0.3s ease;
+  }
+
+  &__phone:focus-visible &__phone-number {
+    @include phone-number-visible;
+  }
+
+  &__burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    @include mq(tablet) {
+      width: 32px;
+      height: 32px;
+    }
+
+    @include mq(desktop) {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__icon-hover {
+    display: none;
+  }
+
+  &__burger:focus-visible &__icon-default {
+    display: none;
+  }
+
+  &__burger:focus-visible &__icon-hover {
+    display: block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__phone:hover &__phone-number {
+      @include phone-number-visible;
+    }
+
+    &__burger:hover &__icon-default {
+      display: none;
+    }
+
+    &__burger:hover &__icon-hover {
+      display: block;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-site-header__phone-number {
+    transition: none;
+  }
+}
