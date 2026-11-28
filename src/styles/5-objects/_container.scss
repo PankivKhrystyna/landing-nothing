@@ -1,6 +1,17 @@
+@use 'sass:map';
+@use '../1-settings/breakpoints' as *;
+@use '../2-tools/mixins' as *;
+
 .o-container {
-  width: 100%;
-  max-width: 1200px;
+  width: calc(100% - #{2 * map.get($grid-margin, mobile)});
+  max-width: $container-max-width;
   margin-inline: auto;
-  padding-inline: 20px;
+
+  @include mq(tablet) {
+    width: calc(100% - #{2 * map.get($grid-margin, tablet)});
+  }
+
+  @include mq(desktop) {
+    width: calc(100% - #{2 * map.get($grid-margin, desktop)});
+  }
 }
