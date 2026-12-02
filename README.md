@@ -89,7 +89,7 @@ npm run lint
 npm run images
 ```
 
-Скрипт `scripts/optimize-images.mjs` (бібліотека `sharp`) створює з оригіналів у `assets/images/originals/` версії шириною 640 і 1280px у форматах AVIF, WebP та JPG в `assets/images/optimized/`.
+Скрипт `scripts/generate-images.mjs` (бібліотека `sharp`) створює з оригіналів у `assets/images/originals/` версії шириною 640 і 1280px у форматах AVIF, WebP та JPG в `assets/images/optimized/`.
 
 ## 🧩 Структура проєкту
 
